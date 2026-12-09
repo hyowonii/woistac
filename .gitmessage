@@ -1,0 +1,19 @@
+<type>: <title>
+# <type>: feat | fix | refactor | docs | test | chore | style | perf
+# <title>: one-line summary in imperative mood ("Add ...", not "Added ..."),
+#          about 50 characters, no period at the end
+
+[Description]
+# What changed and why, as short bullet points ("- Add ...").
+# Keep it high level: name the features or areas touched, not every file.
+# Wrap lines at about 72 characters.
+
+
+[Test]
+# Test files that are new or changed in this commit, or that cover it,
+# and their result. Example:
+# - test/ac_status_test.dart (new): all 4 tests passed
+# If there are no tests, say why (e.g. "docs only").
+
+
+# Lines starting with '#' are removed from the final commit message.
