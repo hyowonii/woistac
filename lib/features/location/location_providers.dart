@@ -31,7 +31,12 @@ class LocationConsentNotifier extends Notifier<bool?> {
 final currentPositionProvider =
     AsyncNotifierProvider<CurrentPositionNotifier, LatLng?>(
   CurrentPositionNotifier.new,
+  // No automatic retry: each attempt can open a system location dialog,
+  // so a failure stays shown until the user taps "near me" again.
+  retry: _noRetry,
 );
+
+Duration? _noRetry(int retryCount, Object error) => null;
 
 class CurrentPositionNotifier extends AsyncNotifier<LatLng?> {
   @override
