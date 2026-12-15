@@ -37,3 +37,9 @@ devtools_options.yaml
 
 # Private product docs
 documents/
+
+# Supabase keys for --dart-define-from-file (copy supabase.env.example.json)
+supabase.env.json
+# Supabase CLI local state
+supabase/.branches
+supabase/.temp

@@ -1,0 +1,22 @@
+# Supabase CLI settings for local development (`supabase start`).
+# Settings not listed here use the CLI's defaults.
+project_id = "woistac"
+
+[api]
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:3000"
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false

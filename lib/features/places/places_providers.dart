@@ -1,14 +1,22 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/constants.dart';
+import '../../core/supabase_config.dart';
 import '../location/location_providers.dart';
 import 'data/places_repository.dart';
+import 'data/supabase_places_repository.dart';
 import 'domain/place.dart';
 import 'domain/report.dart';
 
-final placesRepositoryProvider =
-    Provider<PlacesRepository>((ref) => FakePlacesRepository());
+/// The Supabase backend when its URL and key were passed at build time,
+/// otherwise the built-in sample places.
+final placesRepositoryProvider = Provider<PlacesRepository>(
+  (ref) => SupabaseConfig.isConfigured
+      ? SupabasePlacesRepository(Supabase.instance.client)
+      : FakePlacesRepository(),
+);
 
 final placesProvider = FutureProvider<List<Place>>(
   (ref) => ref.watch(placesRepositoryProvider).fetchPlaces(),

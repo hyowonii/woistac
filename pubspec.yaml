@@ -18,6 +18,7 @@ dependencies:
   url_launcher: ^6.3.3
   shared_preferences: ^2.5.6
   material_ui: ^1.13.0
+  supabase_flutter: ^2.18.5
 
 dev_dependencies:
   flutter_test:
