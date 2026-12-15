@@ -9,7 +9,8 @@ Berlin.
 - Flutter, Riverpod 3 for state, go_router for navigation
 - flutter_map with OpenStreetMap tiles (attribution shown on the map)
 - geolocator for GPS, behind a GDPR consent screen
-- Supabase backend (not wired yet; screens use `FakePlacesRepository`)
+- Supabase backend (Postgres + PostGIS), see [supabase/README.md](supabase/README.md).
+  Without Supabase keys the app falls back to `FakePlacesRepository`
 
 ## Project layout
 
@@ -25,7 +26,8 @@ lib/
     place_detail/ place info, recent reports, Open in Google Maps
     report/       report AC (on, off, none) + temperature feel
     profile/      sign-in, settings, Impressum, privacy
-test/           unit tests for the AC status rule and distance sort
+supabase/       database migrations, pgTAP tests, local seed data
+test/           unit tests for the AC status rule, distance sort, row mapping
 tool/           setup_platforms.sh
 ```
 
@@ -51,6 +53,9 @@ tool/           setup_platforms.sh
    flutter test
    flutter run
    ```
+
+   To use the Supabase backend, see [supabase/README.md](supabase/README.md)
+   and run `flutter run --dart-define-from-file=supabase.env.json`.
 
 ## Notes
 

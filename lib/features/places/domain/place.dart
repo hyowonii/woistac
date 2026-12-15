@@ -13,6 +13,10 @@ enum AcStatus {
   final Color color;
 }
 
+/// How sure the status is. Only Confirmed and No AC from recent reports
+/// carry one.
+enum AcConfidence { high, normal }
+
 enum PlaceCategory {
   cafe('Café', Icons.local_cafe),
   restaurant('Restaurant', Icons.restaurant),
@@ -34,6 +38,8 @@ class Place {
     required this.category,
     required this.location,
     required this.acStatus,
+    this.acConfidence,
+    this.freeEntry = false,
     this.address,
     this.openingHours,
     this.lastConfirmedAt,
@@ -49,19 +55,23 @@ class Place {
   final String? address;
   final String? openingHours;
   final AcStatus acStatus;
+  final AcConfidence? acConfidence;
+  final bool freeEntry;
   final DateTime? lastConfirmedAt;
   final PlaceSource source;
 
   Place copyWith({AcStatus? acStatus, DateTime? lastConfirmedAt}) => Place(
-        id: id,
-        osmId: osmId,
-        name: name,
-        category: category,
-        location: location,
-        address: address,
-        openingHours: openingHours,
-        acStatus: acStatus ?? this.acStatus,
-        lastConfirmedAt: lastConfirmedAt ?? this.lastConfirmedAt,
-        source: source,
+      id: id,
+      osmId: osmId,
+      name: name,
+      category: category,
+      location: location,
+      address: address,
+      openingHours: openingHours,
+      acStatus: acStatus ?? this.acStatus,
+      acConfidence: acConfidence,
+      freeEntry: freeEntry,
+      lastConfirmedAt: lastConfirmedAt ?? this.lastConfirmedAt,
+      source: source,
       );
 }

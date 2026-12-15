@@ -2,11 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../places/data/supabase_places_repository.dart';
 import '../places/domain/report.dart';
 import '../places/places_providers.dart';
 
 /// Three large buttons and an optional temperature feel. Should take
-/// under 10 seconds. Sign-in before reporting comes with the backend.
+/// under 10 seconds. With the Supabase backend, reporting needs sign-in.
 class ReportScreen extends ConsumerStatefulWidget {
   const ReportScreen({super.key, required this.placeId});
 
@@ -25,14 +26,31 @@ class _ReportScreenState extends ConsumerState<ReportScreen> {
     final result = _result;
     if (result == null) return;
     setState(() => _sending = true);
-    await ref.read(placesRepositoryProvider).submitReport(
-          AcReport(
-            placeId: widget.placeId,
-            result: result,
-            tempFeel: _feel,
-            createdAt: DateTime.now(),
+    try {
+      await ref
+          .read(placesRepositoryProvider)
+          .submitReport(
+            AcReport(
+              placeId: widget.placeId,
+              result: result,
+              tempFeel: _feel,
+              createdAt: DateTime.now(),
+            ),
+          );
+    } on Object catch (e) {
+      if (!mounted) return;
+      setState(() => _sending = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e is SignInRequiredException || e is ReportTooSoonException
+                ? e.toString()
+                : 'Could not send your report. Please try again.',
           ),
-        );
+        ),
+      );
+      return;
+    }
     ref
       ..invalidate(placesProvider)
       ..invalidate(placeReportsProvider(widget.placeId));
